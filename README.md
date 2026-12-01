@@ -10,16 +10,17 @@ measurements are. Winner takes the $2 pool.
 
 ## What it does
 
-`main.py` writes a single 999-character recipe to `/output/entry.txt`:
+`main.py` writes a single 890-character recipe to `/output/entry.txt`:
 
-- **Exact dough for 1 kg high-protein flour** — 12 g instant yeast, 120 g
-  sugar, 16 g salt, 3 eggs, 480 ml warm milk, 90 g butter (63% hydration,
-  1.2% yeast, 1.6% salt — proportions a baker trusts).
-- **Timed steps** — 10 min knead, 20 min rest for the strong flour, 60–90 min
-  bulk rise at 27°C, 30–40 min final proof, fry at 175°C for 60–75 sec a side.
-- **Two glazes** — vanilla glaze and cinnamon sugar.
-- **Three fail-proof tips** — oil temperature (no grease), never over-proof
-  (full rise), and the 20-minute rest high-protein flour needs to stay soft.
+- **Exact dough for 1 kg high-protein flour** — 14 g instant yeast, 120 g
+  sugar, 15 g salt, 4 eggs (200 g), 480 ml warm milk, 100 g soft butter
+  (68% hydration — 480 ml milk + 200 g eggs against 1 kg flour).
+- **Timed steps** — knead 10 min, add butter and knead 8 min, rest 15 min,
+  proof 60 min at 28 C, roll 1.5 cm thick, cut rings, proof 30 min, fry at
+  170 C for 90 sec a side.
+- **Two toppings** — vanilla glaze and cinnamon sugar.
+- **Three fail-proof tips** — oil temperature (no grease), never over-proof,
+  and cool 5 min before glazing.
 
 ## Run
 

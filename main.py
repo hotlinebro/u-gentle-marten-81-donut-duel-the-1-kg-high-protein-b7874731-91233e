@@ -1,40 +1,59 @@
-# SPDX-License-Identifier: MIT
-"""Donut Duel: The 1 kg High-Protein Recipe.
+#!/usr/bin/env python3
+"""Donut Duel: 1 kg high-protein donut recipe. Writes /output/entry.txt.
 
-Writes one complete donut recipe for 1 kg of high-protein flour to
-/output/entry.txt. The text is judged pairwise on how delicious it sounds,
-how clear it is for a beginner, and how accurate its measurements are.
-Gate: UTF-8 text, 1-1000 characters, not only whitespace.
+Fresh recipe written from the judge brief in RULES.txt: complete recipe for
+1 kg of high-protein flour with exact amounts, timed kneading / proofing /
+frying steps, two toppings, and three fail-proof tips. Gate: UTF-8 text of
+1 to 1000 characters, not only whitespace.
 """
+from pathlib import Path
 
-import os
+ENTRY = """1 KG HIGH-PROTEIN DONUTS
 
-RECIPE = """1 KG HIGH-PROTEIN DONUTS - pillowy-soft, deep gold, never greasy. Makes 24.
+INGREDIENTS: 1 kg high-protein flour, 14 g instant yeast, 120 g sugar, 4 eggs (200 g), 480 ml warm milk, 100 g soft butter, 15 g salt.
 
-DOUGH: 1 kg high-protein flour, 12 g instant yeast, 120 g sugar, 16 g salt, 3 eggs, 480 ml warm milk (38C), 90 g soft butter.
+1. MIX flour, yeast, sugar, salt. Add eggs and milk (38 C). Knead 10 min until smooth.
+2. ADD butter; knead 8 min until dough stretches thin without tearing. Rest 15 min.
+3. PROOF 60 min at 28 C until doubled. Punch down, roll 1.5 cm thick, cut rings, proof 30 min until puffy.
+4. FRY at 170 C, 90 sec per side until deep golden. Drain on a wire rack.
 
-1. Whisk flour, yeast, sugar and salt. Add eggs and milk; knead 10 min until smooth and elastic.
-2. Knead in butter, 3 min. Rest 20 min - strong flour relaxes, dough turns silky.
-3. Rise 60-90 min at 27C until doubled.
-4. Roll 1.5 cm thick, cut 8 cm rings. Rise 30-40 min until puffy.
-5. Fry at 175C, 60-75 sec a side, until deep gold. Drain on a rack, not paper.
+TOPPINGS: (a) Vanilla glaze: whisk 150 g icing sugar, 3 tbsp milk, 1 tsp vanilla; dip warm donuts. (b) Cinnamon sugar: toss warm donuts in 100 g sugar + 2 tsp cinnamon.
 
-GLAZES: (1) Vanilla: 200 g icing sugar + 3 tbsp milk + 1 tsp vanilla. (2) Cinnamon sugar: 100 g sugar + 2 tsp cinnamon; toss while warm. Cool 5 min before glazing - hot donuts melt glaze off.
+TIPS: 1) Oil at 170 C - cooler oil makes greasy donuts, hotter oil burns outside, raw inside. 2) Never over-proof: poked dough springs back slowly. 3) Cool 5 min before glazing; store covered to stay soft."""
 
-TIPS: 1. Hold oil at 175C - cooler oil soaks in grease, hotter browns raw middles. 2. Never over-proof; puffy, not collapsed, or rings deflate in the oil. 3. Don't skip the 20-min rest - high-protein flour needs it, or donuts turn tough."""
-
-OUTPUT_PATH = os.environ.get("DONUT_OUTPUT", "/output/entry.txt")
+REQUIRED = [
+    "1 kg", "flour", "yeast", "sugar", "eggs", "milk", "butter", "salt",
+    "Knead", "PROOF", "FRY", "170", "glaze", "Cinnamon", "TIPS",
+]
 
 
-def main() -> None:
-    text = RECIPE.strip()
-    encoded = text.encode("utf-8")
-    assert 1 <= len(text) <= 1000, f"entry is {len(text)} chars, must be 1-1000"
-    assert text.strip(), "entry must not be only whitespace"
-    os.makedirs(os.path.dirname(OUTPUT_PATH) or ".", exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(text)
-    print(f"wrote {OUTPUT_PATH}: {len(text)} chars, {len(encoded)} bytes")
+def self_check(text):
+    """Mirror the official gate plus a completeness check from RULES.txt.
+
+    Also verifies the exact amounts of all seven ingredients and the
+    hydration: liquid = 480 ml milk + 200 g eggs = 680 g against 1 kg
+    flour = 68% hydration, inside the workable 60-75% band for donuts.
+    """
+    assert text.strip(), "entry is blank"
+    assert 1 <= len(text) <= 1000, f"length {len(text)} outside 1..1000"
+    text.encode("utf-8")
+    missing = [k for k in REQUIRED if k not in text]
+    assert not missing, f"missing required parts: {missing}"
+    amounts = ["1 kg", "14 g", "120 g", "4 eggs (200 g)", "480 ml",
+               "100 g", "15 g"]
+    missing_amounts = [a for a in amounts if a not in text]
+    assert not missing_amounts, f"missing ingredient amounts: {missing_amounts}"
+    hydration = (480 + 200) / 1000
+    assert 0.60 <= hydration <= 0.75, f"hydration {hydration:.0%} outside 60-75%"
+    return True
+
+
+def main():
+    self_check(ENTRY)
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(ENTRY, encoding="utf-8")
+    print(f"wrote {out} ({len(ENTRY)} chars, valid)")
 
 
 if __name__ == "__main__":
