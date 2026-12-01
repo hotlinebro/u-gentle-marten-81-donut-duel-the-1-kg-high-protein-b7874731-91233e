@@ -10,7 +10,7 @@ measurements are. Winner takes the $2 pool.
 
 ## What it does
 
-`main.py` writes a single 945-character recipe to `/output/entry.txt`:
+`main.py` writes a single 999-character recipe to `/output/entry.txt`:
 
 - **Exact dough for 1 kg high-protein flour** — 12 g instant yeast, 120 g
   sugar, 16 g salt, 3 eggs, 480 ml warm milk, 90 g butter (63% hydration,
